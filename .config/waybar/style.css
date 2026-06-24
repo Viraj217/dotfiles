@@ -2,6 +2,7 @@
     font-family: "JetBrainsMono Nerd Font", sans-serif;
     font-size: 14px;
     font-weight: bold;
+    transition: all 0.3s ease-in-out;
 }
 
 window#waybar {
@@ -9,40 +10,165 @@ window#waybar {
     color: #cdd6f4;
 }
 
-.modules-left, .modules-center, .modules-right {
-    background-color: #1e1e2e;
-    border-radius: 12px;
-    padding: 2px 12px;
+.modules-left,
+.modules-center,
+.modules-right {
+    background: linear-gradient(135deg, #1e1e2e 0%, #181825 100%);
+    border-radius: 14px;
+    padding: 2px 14px;
     margin: 6px 8px;
+    border: 1px solid #313244;
+    box-shadow:
+        0 0 8px rgba(137, 180, 250, 0.15),
+        inset 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.modules-left:hover,
+.modules-center:hover,
+.modules-right:hover {
+    box-shadow:
+        0 0 14px rgba(137, 180, 250, 0.35),
+        inset 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+#workspaces {
+    margin: 0 4px;
 }
 
 #workspaces button {
     color: #585b70;
-    padding: 0 6px;
+    padding: 0 7px;
     background: transparent;
+    border-radius: 8px;
+}
+
+#workspaces button:hover {
+    color: #b4befe;
+    background: rgba(180, 190, 254, 0.08);
 }
 
 #workspaces button.active {
     color: #89b4fa;
+    background: rgba(137, 180, 250, 0.12);
+    text-shadow: 0 0 8px #89b4fa;
+}
+
+#window {
+    color: #a6adc8;
+    padding: 0 8px;
+    font-weight: normal;
+    font-style: italic;
 }
 
 #clock {
-    color: #bac2de;
+    color: #b4befe;
+    padding: 0 6px;
+    text-shadow: 0 0 6px rgba(180, 190, 254, 0.4);
+}
+
+#mpris {
+    color: #f9e2af;
+    padding: 0 10px;
+    text-shadow: 0 0 6px rgba(249, 226, 175, 0.35);
+}
+
+#mpris:hover {
+    color: #fab387;
+}
+
+#custom-media-disc {
+    font-size: 16px;
+    padding: 0 6px;
+    color: #6c7086;
+    opacity: 0.35;
+}
+
+#custom-media-disc.playing {
+    color: #fab387;
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(250, 179, 135, 0.6);
+    animation: disc-glow-pulse 1.6s ease-in-out infinite alternate;
+}
+
+#custom-media-disc.paused {
+    color: #f9e2af;
+    opacity: 0.7;
+}
+
+#custom-media-disc.stopped {
+    color: #6c7086;
+    opacity: 0.25;
+}
+
+@keyframes disc-glow-pulse {
+    from {
+        text-shadow: 0 0 4px rgba(250, 179, 135, 0.4);
+    }
+    to {
+        text-shadow: 0 0 14px rgba(250, 179, 135, 0.9);
+    }
+}
+
+#cpu {
+    color: #89b4fa;
+    padding: 0 6px;
+}
+
+#memory {
+    color: #cba6f7;
+    padding: 0 6px;
+}
+
+#cava {
+    color: #94e2d5;
+    padding: 0 8px;
 }
 
 #pulseaudio {
     color: #f5c2e7;
+    padding: 0 6px;
+}
+
+#pulseaudio.muted {
+    color: #6c7086;
+}
+
+#custom-uptime {
+    color: #a6e3a1;
+    padding: 0 6px;
 }
 
 #tray {
     margin-left: 8px;
 }
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(243, 139, 168, 0.25);
+    border-radius: 8px;
+}
+
 #bluetooth {
     color: #89b4fa;
+    padding: 0 6px;
+}
+
+#bluetooth:hover {
+    color: #b4befe;
+}
+
+#power-profiles-daemon {
+    color: #fab387;
+    padding: 0 6px;
 }
 
 #battery {
     color: #a6e3a1;
+    padding: 0 6px;
 }
 
 #battery.warning {
@@ -51,4 +177,44 @@ window#waybar {
 
 #battery.critical {
     color: #f38ba8;
+    animation: battery-critical-glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes battery-critical-glow {
+    from {
+        text-shadow: 0 0 2px #f38ba8;
+    }
+    to {
+        text-shadow: 0 0 12px #f38ba8;
+    }
+}
+
+tooltip {
+    background: #1e1e2e;
+    border: 1px solid #89b4fa;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+}
+/* ---- Tablet Toggle ---- */
+#custom-tablet {
+    padding: 0 8px;
+    color: #6c7086; /* Dimmed state when OFF */
+}
+
+#custom-tablet.on {
+    color: #a6e3a1; /* Catppuccin Green when ON */
+    text-shadow: 0 0 8px rgba(166, 227, 161, 0.6);
+    animation: tablet-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes tablet-glow {
+    from {
+        text-shadow: 0 0 4px rgba(166, 227, 161, 0.4);
+    }
+    to {
+        text-shadow: 0 0 12px rgba(166, 227, 161, 0.9);
+    }
 }
